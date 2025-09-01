@@ -1,0 +1,132 @@
+@charset "utf-8";
+
+body{
+    background-color: #00be5f67;
+}
+
+/* all animation start form here  */
+@keyframes invisible {
+    from{
+        opacity: 1;
+    }
+    to{
+        opacity: 0;
+    }
+}
+
+@keyframes expand-width {
+    from{
+        width: 0;
+    }
+    to{
+        width: 100vw;
+    }
+}
+/* animation defination end here  */
+/* main style start here  */
+main{
+    width: 100%;
+    height: 97vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* border: 2px solid red; */
+}
+.container{
+    display: flex;
+    flex-flow: column wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.container > h2{
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: #400080;
+}
+
+.app-logo{
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;  
+    margin: 1em;  
+}
+a{
+    text-decoration-line: none;
+    color: inherit;
+}
+
+.left-child{
+    position: absolute;
+    top: 40vh;
+    right: -4.2em;
+    border-radius: 30%;
+    cursor: pointer;
+}
+
+.left-child:hover svg{
+    color: #400080;
+}
+
+.right-child{
+    position: absolute;
+    top: 40vh;
+    left: -4.2em;
+    border-radius: 30%;
+    cursor: pointer;
+    transform: rotate(180deg);
+}
+
+.right-child:hover svg{
+    color: #800040;
+}
+.left-house, .right-house{
+    width: 100%;
+    height: 100%;
+    /* background-color: red; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#login_form, #signup-form{
+    display: flex;
+    flex-flow: column wrap;
+}
+
+#login_form > p{
+    font-weight: bold;
+    display: flex;
+    flex-flow: column;
+}
+ p > label{
+    text-align: center;
+    color: #f79a9a;
+    font-size: larger;
+    margin: 0.5em;
+}
+
+p > input, .buttons > input[type="submit"], .buttons > input[type="reset"]{
+    font-size: larger;
+    padding: 0.4em;
+    border-radius: 5px;
+    font-family: 'Courier New', Courier, monospace;
+    color: purple;
+    transition: background-color 0.3s ease-in,
+            color 0.3s ease-in;
+}
+input:focus{
+    background-color: orangered;
+    color: #fff;
+}
+.buttons > input[name="submit"], .buttons > input[type="reset"]{
+    width: 5em;
+    margin: 1em 0.5em 0.5em 0;
+}
+
+.buttons > input[type="reset"]{
+    float: right;
+
+}
+
+
+/* main style end here  */

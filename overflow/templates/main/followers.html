@@ -1,0 +1,62 @@
+{% extends "base.html"%}
+{% block title %}Overflow{% endblock %}
+
+{% block head %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/main/index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main/user.css' %}">
+{% endblock %}
+{% block content %}
+    <div class="user-info">
+        <div class="user-icon">
+            <img src="{{profile_url}}" alt="Flowers" style="width:auto;">
+            <h3 class="username" id="username">{{s_user.username}}</h3>
+            {% if user.is_authenticated %}
+                <div class="follow-con">
+                    {% if follow %}
+                        <a href="{% url 'overflow:follow' s_user.username %}" class="follow-item follow">Follow</a>
+                    {% else %}
+                        <a href="{% url 'overflow:unfollow' s_user.username %}" class="follow-item unfollow">Unollow</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+        <div class="follow-part">
+            <div class="followers-con">
+                <h3 class="num">{{follower}}</h3>
+                <p>Followers</p>
+            </div>
+            <div class="following-con">
+                <h3 class="num">{{following}}</h3>
+                <p>Following</p>
+            </div>
+        </div>
+    </div>
+        <!-- Post part start from here  -->
+    {% if follows %}      <!-- user posts -->
+        <ul class="post-container">
+            {% for follow in follows %}
+                <li class="post" id="post.pk" data-postid="post.pk">
+                    <h2 class="post-header"><a href="{% url 'overflow:profile' follow.follower.username %}">
+                        <img src="{{follow.follower.generate_avatar}}" alt="" class="follower-img">
+                        {{follow.follower.username}}</a></h2>
+                </li>
+            {% endfor %}
+        </ul>
+            <!-- part of page navigator start from here  -->
+        <div class="page-nav-con">
+            {% if follows.has_previous %}
+                <a href="{% url 'overflow:followers' s_user.username %}?page={{follows.previous_page_number}}" class="left-page page-nav"><i class="bi bi-chevron-compact-left"></i></a>
+            {% endif %}
+            <a href="" class="page-nav">{{follows.number}}</a>
+            {% if posts.has_next %}
+                <a href="{% url 'overflow:index' s_user.username %}?page={{follows.next_page_number}}" class="right-page page-nav"><i class="bi bi-chevron-compact-right"></i></a>
+            {% endif %}
+        </div>
+        <!-- page navigator end here  -->
+    {% else %}
+        <div class="no-post">
+            <p class="text"><i class="bi bi-search"></i> Followers Not found</p>
+        </div>
+    {% endif %}
+{% endblock %}

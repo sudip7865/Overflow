@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %} Sign up {% endblock %}
+{% block head %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/registration/login.css'%}">
+{% endblock %}
+
+{% block content %}
+    <form method="post" action="{% url 'overflow:signup' %}" id="signup-form">
+        {% csrf_token %}
+        <p>
+            {{form.username}}
+        </p>
+        <!-- <ul class="suggetions">
+            <li class="name"></li>
+        </ul> -->
+        <p>
+            {{form.email}}
+        </p>
+        <p>
+            {{form.password}}
+        </p>
+        <div class="buttons">
+            <input type="submit" value="Register" name = 'submit'>    <input type="reset" value="Reset">
+        </div>
+    </form>
+
+    {% endblock %}
+    {% block footer %}
+        {% load static %}
+        <script src="{% static 'js/registration/signup.js' %}"></script>
+    {% endblock %}

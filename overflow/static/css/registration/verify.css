@@ -1,0 +1,31 @@
+@charset "utf-8";
+
+
+.input-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    .input-field {
+      width: 50px;
+      height: 50px;
+      font-size: 24px;
+      color: aliceblue;
+      text-align: center;
+      margin: 0 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+      background-color: rgba(0, 0, 0, 0.425);
+    }
+
+    .input-field::-webkit-inner-spin-button,
+    .input-field::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .input-field[type="number"] {
+      -moz-appearance: textfield;
+    }

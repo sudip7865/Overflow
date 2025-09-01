@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Overflow{% endblock %}
+{% block head %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/main/index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main/comment.css' %}">
+{% endblock %}
+{% block content %}
+        <ul class="post-container">
+                <li class="post" id="{{post.pk}}" data-postid="{{post.pk}}">
+                    <h2 class="post-header"><a href="{% url 'overflow:profile' post.user.id %}">
+                        <img src="{{post.user.generate_avatar}}" alt="" class="author-img">
+                        {{post.user.username}}</a></h2>
+                    <div class="post-body">
+                        {{post.body_html|safe}}
+                    </div>
+                    <div class="post-footer">
+                        {% if user.is_authenticated %}
+                            <p class="icon post-icon like">
+                                {% if post.like %}
+                                    <i class="bi bi-hand-thumbs-up-fill"></i>
+                                {% else %}
+                                    <i class="bi bi-hand-thumbs-up"></i>
+                                {% endif %}
+                                <span class="like-count">
+                                    {{post.likes|length}}
+                                </span>
+                            </p>
+                            <p class="icon post-icon"><i class="bi bi-chat-dots"></i>{{post.postinfo.comment|default:0}}</p>
+                            <p class="icon post-icon dislike">
+                                {% if post.dislike %}
+                                    <i class="bi bi-hand-thumbs-down-fill"></i>
+                                {% else %}
+                                    <i class="bi bi-hand-thumbs-down"></i>
+                                {% endif %}
+                                <span class="dislike-count">
+                                    {{post.dislikes|length}}
+                                </span>
+                            </p>
+                        {% endif %}
+                    </div>
+                </li>
+        </ul>
+
+        <!-- part of this was for for post new comment  -->
+        {% if user.is_authenticated %}
+            <form action="{% url 'overflow:comment' post.pk %}" method="post" class="post-form" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{comment_form.post}}
+                <input type="submit" value="Comment" class="submit-post">
+            </form>
+        <!-- <H1>Hello {{user.username}}</H1> -->
+        {% endif %}
+            <hr>
+        {% if comments %}      <!--post comment part start from here -->
+        <ul class="comment-container">
+            {% for comment in comments %}
+                <li class="comment" id="{{comment.pk}}" data-postid="{{post.pk}}">
+                    <h2 class="comment-header"><a href="{% url 'overflow:profile' comment.author.id %}">
+                        <img src="{{comment.author.generate_avatar}}" alt="" class="author-img">
+                        {{comment.author.username}}</a></h2>
+                    <div class="comment-body">
+                        {{comment.body|safe}}
+                        {%if moderator %}
+                            {% if comment.public %}
+                            <a href="{%url 'overflow:private_comment' comment.pk%}" class="btn btn-danger right-btn">Private</a>
+                            {% else %}
+                            <a href="{%url 'overflow:public_comment' comment.pk%}" class="btn btn-success right-btn">Public</a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <!-- Comments part end here  -->
+{% endblock %}
+
+{% block footer %}
+    {% load static %}
+    <script src="{% static 'js/main/index.js' %}"></script>
+{% endblock %}

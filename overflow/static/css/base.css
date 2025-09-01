@@ -1,0 +1,97 @@
+@charset "utf-8";
+
+:root{
+    --svg-color: black;
+}
+
+
+
+form{
+    display: flex;
+}
+
+/** flash messages style start from here*/
+.message_con{
+    list-style-type: none;
+    /* border: 2px solid red; */
+    display: block;
+    justify-content: center;
+    align-items: center;
+}
+
+.message{
+    height: auto;
+    background-color: yellowgreen;
+    padding: 0.2em 0.2em 0.2em 1em;
+    opacity: 1;
+    transition: height 0.5s ease-in;
+    overflow: hidden;
+}
+
+.message > .flash-cross{
+    /* display: block; */
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+.message > .flash-cross:hover{
+    color: red;
+}
+/**End here*/
+
+/* special classes style start from here  */
+.bi{
+    color: var(--svg-color);
+}
+.icon{
+    cursor: pointer;
+    display: inline-block;
+}
+
+/* end here  */
+
+/* styel of bottom part of page navigation start here  */
+.page-nav-con{
+    display: flex;
+    justify-content: center;
+    margin: 2em auto;
+}
+.page-nav{
+    font-weight: bolder;
+    font-size: 2em;
+}
+
+/* end here  */
+
+/* post style start from here  */
+
+.post-icon{
+    margin: auto 1em;
+}
+/* post style end here  */
+
+
+.follow-item{
+    color: deepskyblue;
+    font-weight: bold;
+}
+/* special classes style  */
+.hide{
+    display: none;
+}
+/* style end here  */
+
+/*nav bar style start from here  */
+nav{
+    height: 5em;
+}
+.profile{
+    position: absolute;
+    top: 0;
+    right: 1em;
+}
+.nav-link > .profile-icon{
+    width: 4em;
+    height: 4em;
+    border-radius: 50%;
+}

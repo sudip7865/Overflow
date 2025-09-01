@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Overflow{% endblock %}
+{% block head %}
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/main/index.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% if not verify %}
+        <div class="verify">
+        <h4> You are not verified. To verify <a href="{% url 'overflow:send_mail' %}">click me</a></h4>
+            <h4 class="cross"><i class="bi bi-x"></i></h4>
+        </div>
+    {% endif %}
+    {% if user.is_authenticated and verify %}
+        <form action="" method="post" class="post-form">
+            {% csrf_token %}
+            {{post_form.post}}
+            <input type="submit" value="Post" class="submit-post">
+        </form>
+        <!-- <H1>Hello {{user.username}}</H1> -->
+        <div class="filter">
+            <a href="{% url 'overflow:filter' %}?type=all" class="btn btn-secondary mx-4 active btn-actives" id="all">All</a>
+            <a href="{% url 'overflow:filter' %}?type=follow" class="btn  mx-4" id="follow">Followed</a>
+        </div>
+    {% endif %}
+
+        <!-- Post part start from here  -->
+    {% if posts %}      <!-- user posts -->
+        <ul class="post-container">
+            {% for post in posts %}
+                <li class="post" id="{{post.pk}}" data-postid="{{post.pk}}">
+                    <h2 class="post-header"><a href="{% url 'overflow:profile' post.user.username %}">
+                        <img src="{{post.user.generate_avatar}}" alt="" class="author-img">
+                        {{post.user.username}}</a></h2>
+                    <div class="post-body">
+                        {{post.body_html|safe}}
+                    </div>
+                    <div class="post-footer">
+                        <p class="icon post-icon like">
+                            {% if post.like %}
+                                <i class="bi bi-hand-thumbs-up-fill"></i>
+                            {% else %}
+                                <i class="bi bi-hand-thumbs-up"></i>
+                            {% endif %}
+                            <span class="like-count">
+                                {{post.likes|length}}
+                            </span>
+                        </p>
+                        <a href="{% url 'overflow:comment' post.pk %}" class="icon post-icon"><i class="bi bi-chat-dots"></i>{{post.comment_set.all |length}}</a>
+                        <p class="icon post-icon dislike">
+                            {% if post.dislike %}
+                                <i class="bi bi-hand-thumbs-down-fill"></i>
+                            {% else %}
+                                <i class="bi bi-hand-thumbs-down"></i>
+                            {% endif %}
+                            <span class="dislike-count">
+                                {{post.dislikes|length}}
+                            </span>
+                        </p>
+                        {%if moderator %}
+                            {% if post.public %}
+                                <a href="{%url 'overflow:private_post' post.pk%}" class="btn btn-danger right-btn">Private</a>
+                            {% else %}
+                                <a href="{%url 'overflow:public_post' post.pk%}" class="btn btn-success right-btn">Public</a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="no-post">
+            <p class="text"><i class="bi bi-search"></i> Post Not found</p>
+        </div>
+    {% endif %}
+    <!-- Post part end here  -->
+
+    <!-- part of page navigator start from here  -->
+    <div class="page-nav-con">
+        {% if posts.has_previous %}
+            <a href="{% url 'overflow:index' %}?page={{posts.previous_page_number}}" class="left-page page-nav"><i class="bi bi-chevron-compact-left"></i></a>
+        {% endif %}
+            <a href="" class="page-nav">{{posts.number}}</a>
+        {% if posts.has_next %}
+            <a href="{% url 'overflow:index' %}?page={{posts.next_page_number}}" class="right-page page-nav"><i class="bi bi-chevron-compact-right"></i></a>
+        {% endif %}
+    </div>
+    <!-- page navigator end here  -->
+{% endblock %}
+
+{% block footer %}
+    {% load static %}
+    <script src="{% static 'js/main/index.js' %}"></script>
+{% endblock %}
